@@ -10,11 +10,12 @@ module Main where
 import System.Console.Haskeline
 import Parsing
 import Data.String.Utils
+import Formula
 
 -- | Main Function, contains the 
 main :: IO ()
 main = do
-  putStrLn ("Welcome to jfxbed's Propositional Logic Utility!")
+  putStrLn "Welcome to jfxbed's Propositional Logic Utility!"
   runInputT defaultSettings loop
     where
         loop :: InputT IO ()
@@ -27,7 +28,8 @@ main = do
                                 loop
                 Just (':' : 'p' : 'a' : 'r' : 's' : 'e' : ' ' : x) -> do outputStrLn $ show $ evalParse $ strip x
                                                                          loop
-
+                Just (':' : 'c' : 'n' : 'f' : ' ' : x) -> do outputStrLn $ show $ toCNF $ evalParse $ strip x
+                                                             loop
                 Just input -> do outputStrLn $ "Unexpected Input: " ++ input
                                  loop
 
@@ -38,6 +40,6 @@ helpStr =   "\
   \:h         - Print this help message\n\
   \:q         - Quit the utility\n\
   \:parse     - Parse a new Expression\n\
-  \:tt <form> - Create an ASCII Truth Table from a provided expression\n\
+  \:cnf <form>- Convert a provided formula to CNF\n\
   \:f         - Print an input formatting help message\n\
  \"

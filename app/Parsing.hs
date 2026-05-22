@@ -209,7 +209,9 @@ conj = disj `chainl1` (do symbol "&&"
 -- | Parser for a disjunction connective
 disj :: Parser Formula -- ^ The expression wrapped in Parser type
 disj = impl `chainl1` (do symbol "||"
-                          return (BinaryConective Dis))
+                          return (BinaryConective Dis)
+                       ||| do symbol "^"
+                              return (BinaryConective Xor))
 
 -- | Parser for the material conditional connective
 impl :: Parser Formula -- ^ The expression wrapped in Parser type
